@@ -6,7 +6,6 @@ import platform.UIKit.UIDevice
 actual class BatteryLevelManager {
     actual fun getBatteryLevel(): Int {
         val device = UIDevice.currentDevice
-        
         // Correct setter for Kotlin/Native
         device.setBatteryMonitoringEnabled(true)
         
