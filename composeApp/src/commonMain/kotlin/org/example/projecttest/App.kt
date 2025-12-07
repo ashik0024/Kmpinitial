@@ -17,15 +17,33 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlinprojecttest.composeapp.generated.resources.Res
 import kotlinprojecttest.composeapp.generated.resources.arsenal
+import kotlinx.coroutines.launch
+import org.example.projecttest.networking.InsultApiClient
 import org.example.projecttest.svgImages.Arsenalfc
+import org.example.projecttest.utils.onError
+import org.example.projecttest.utils.onSuccess
 
 
 @Composable
 @Preview
 fun App(
-    batteryLevelManager: BatteryLevelManager
+    batteryLevelManager: BatteryLevelManager,
+    client: InsultApiClient?=null
 ) {
+    val scope=rememberCoroutineScope()
     MaterialTheme {
+        if (client!=null){
+            scope.launch {
+                client.censorClient("hey dick")
+                    .onSuccess {
+                        println("Success: $it")
+                    }
+                    .onError {
+                        println("Error: $it")
+                    }
+            }
+        }
+     
         Box(
             modifier = Modifier
                 .fillMaxSize(),

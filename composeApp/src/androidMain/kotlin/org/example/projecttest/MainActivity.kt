@@ -7,6 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
+import io.ktor.client.engine.okhttp.OkHttp
+import org.example.projecttest.networking.InsultApiClient
+import org.example.projecttest.networking.createHttpClients
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,6 +20,9 @@ class MainActivity : ComponentActivity() {
             App(
                 batteryLevelManager = remember {
                     BatteryLevelManager(applicationContext)
+                },
+                client = remember {
+                    InsultApiClient(createHttpClients(OkHttp.create()))
                 }
             )
         }
