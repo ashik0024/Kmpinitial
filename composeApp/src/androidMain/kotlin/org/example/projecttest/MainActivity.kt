@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import io.ktor.client.engine.okhttp.OkHttp
 import org.example.projecttest.networking.InsultApiClient
+import org.example.projecttest.networking.TmDbApiClient
 import org.example.projecttest.networking.createHttpClients
 
 class MainActivity : ComponentActivity() {
@@ -23,6 +24,9 @@ class MainActivity : ComponentActivity() {
                 },
                 client = remember {
                     InsultApiClient(createHttpClients(OkHttp.create()))
+                },
+                tmDbApiClient  = remember {
+                    TmDbApiClient(createHttpClients(OkHttp.create()))
                 }
             )
         }

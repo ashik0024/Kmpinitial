@@ -37,6 +37,8 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.ktor.client.okhttp)
+      
+            
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -60,7 +62,10 @@ kotlin {
             
             //okhttp
             implementation(libs.bundles.ktor)
-
+            //paging3
+            implementation("app.cash.paging:paging-compose-common:3.3.0-alpha02-0.4.0")
+            implementation("app.cash.paging:paging-common:3.3.0-alpha02-0.4.0")
+            
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

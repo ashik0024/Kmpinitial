@@ -18,50 +18,41 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlinprojecttest.composeapp.generated.resources.Res
 import kotlinprojecttest.composeapp.generated.resources.arsenal
 import kotlinx.coroutines.launch
+import org.example.projecttest.Screens.MoviesScreen
 import org.example.projecttest.networking.InsultApiClient
+import org.example.projecttest.networking.TmDbApiClient
+import org.example.projecttest.networking.repository.MoviesRepository
 import org.example.projecttest.svgImages.Arsenalfc
 import org.example.projecttest.utils.onError
 import org.example.projecttest.utils.onSuccess
+import org.example.projecttest.viewmodels.MoviesViewModel
 
 
 @Composable
 @Preview
 fun App(
     batteryLevelManager: BatteryLevelManager,
-    client: InsultApiClient?=null
+    client: InsultApiClient?=null,
+   tmDbApiClient: TmDbApiClient?=null
 ) {
-    val scope=rememberCoroutineScope()
+    val scope = rememberCoroutineScope()
+    
+    // Create repository and viewModel
+    val repository = remember { tmDbApiClient?.let { MoviesRepository(it) }!! }
+    val moviesViewModel = remember { MoviesViewModel(repository, scope) }
     MaterialTheme {
-        if (client!=null){
-            scope.launch {
-                client.censorClient("hey dick")
-                    .onSuccess {
-                        println("Success: $it")
-                    }
-                    .onError {
-                        println("Error: $it")
-                    }
-            }
-        }
-     
+        
+        
         Box(
-            modifier = Modifier
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
-            
-        ){
-      Column {
-          Image(
-              imageVector = Arsenalfc,
-              contentDescription = null,
-              modifier = Modifier.size(120.dp)
-          )
-          
-          Text(text = "Battery leve: ${batteryLevelManager.getBatteryLevel()} ",
-              style = TextStyle.Default,
-              color = Color.Blue
-          )
-      }
+        ) {
+            Column {
+                MoviesScreen(viewModel = moviesViewModel)
+                
+                // Example of using battery manager
+//                Text("Battery level: ${batteryLevelManager.getBatteryLevel()}")
+            }
         }
     }
 }
